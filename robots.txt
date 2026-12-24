@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nupl-ember.pages.dev/sitemap.xml

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>长期未实现盈亏 · 中国A股</title>
+  <meta name="description" content="上证指数、创业板指、科创50 的长期未实现盈亏代理指标：用 155–1250 个交易日前成交量加权成本估算长期持有者的浮盈浮亏，A股交易日收盘后更新。">
+  <meta name="keywords" content="长期未实现盈亏,中国A股,上证指数,创业板指,科创50,长期成本,浮盈浮亏">
+  <link rel="canonical" href="https://nupl-ember.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="长期未实现盈亏 · 中国A股">
+  <meta property="og:title" content="长期未实现盈亏 · 中国A股">
+  <meta property="og:description" content="三只A股指数的长期持有者浮盈浮亏代理指标，交易日收盘后更新。数据仅供参考，不构成投资建议。">
+  <meta property="og:url" content="https://nupl-ember.pages.dev/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="长期未实现盈亏 · 中国A股">
+  <meta name="twitter:description" content="上证指数、创业板指、科创50 长期未实现盈亏代理指标，交易日收盘后更新。">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">中国A股 · 长期持有者视角</p>
+      <h1>长期未实现盈亏</h1>
+      <p class="subtitle">
+        用长期成本估算三只指数的持有者整体处在浮盈还是浮亏：
+        指标为正，说明现价高于长期成本；为负，说明现价低于长期成本。
+      </p>
+      <p class="updated" id="updated-line">数据加载中…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="latest-heading">
+      <h2 id="latest-heading" class="section-title">最新数值</h2>
+      <p class="section-hint">点任意一张卡片，下面的图表会切换到该指数。</p>
+      <div class="cards" id="cards" role="group" aria-label="选择指数"></div>
+    </section>
+
+    <section class="chart-card" aria-labelledby="chart-heading">
+      <div class="chart-head">
+        <div>
+          <h2 id="chart-heading" class="section-title">历史走势</h2>
+          <p class="chart-current" id="chart-current">—</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label" id="index-label">指数（点按切换）</span>
+          <div class="segmented" id="index-switch" role="group" aria-labelledby="index-label"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label" id="range-label">时间范围（点按切换）</span>
+          <div class="segmented" id="range-switch" role="group" aria-labelledby="range-label">
+            <button type="button" data-range="1">1年</button>
+            <button type="button" data-range="3">3年</button>
+            <button type="button" data-range="5">5年</button>
+            <button type="button" data-range="0" aria-pressed="true">全部</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box" id="chart-box">
+        <canvas id="chart" aria-label="长期未实现盈亏历史走势图"></canvas>
+        <div class="tooltip" id="tooltip" hidden></div>
+        <p class="chart-status" id="chart-status">图表加载中…</p>
+      </div>
+
+      <ul class="zone-legend" aria-label="区间说明">
+        <li><span class="swatch swatch-loss"></span>&lt; 0　长期成本以下 · 浮亏区</li>
+        <li><span class="swatch swatch-mild"></span>0 – 0.25　温和浮盈</li>
+        <li><span class="swatch swatch-high"></span>0.25 – 0.5　浮盈较高</li>
+        <li><span class="swatch swatch-hot"></span>&gt; 0.5　过热警戒</li>
+      </ul>
+      <p class="note">彩色底纹只是这个代理指标的历史语境分区，帮助对照过去的位置，不是买卖信号。把鼠标移到图上或用手指触摸，可以看任意一天的数值。</p>
+    </section>
+
+    <section class="text-card" aria-labelledby="method-heading">
+      <h2 id="method-heading" class="section-title">这个指标怎么算</h2>
+      <ul class="method-list">
+        <li><strong>长期成本</strong> = 155–1250 个交易日之前这段时间里，按成交量加权的平均收盘价。窗口从约 8 个月前延伸到约 5 年前，近似代表长期持有者的平均买入成本。</li>
+        <li><strong>指标</strong> =（收盘价 − 长期成本）÷ 收盘价。例如 +0.16 表示现价比长期成本高出约相当于现价 16% 的幅度；−0.15 表示现价低于长期成本。</li>
+        <li><strong>它是代理估算</strong>：指数没有链上持仓记录，这里的成本是统计估算，不是任何真实账户的持仓成本，也不是官方发布的 NUPL 指标。三只指数的成分和历史长度不同，数值不宜直接横向比较高低。</li>
+        <li><strong>数据来源</strong>：指数收盘价与成交量来自腾讯行情，新浪财经为备用源。A股交易日收盘后更新，节假日和周末保持上一交易日数据。</li>
+        <li><strong>怎么读</strong>：数值长期处在哪个区间、刚从哪个区间穿越，比某一天的精确小数更重要；它描述的是存量持有者的浮盈浮亏状态，不预测下一步涨跌。</li>
+      </ul>
+    </section>
+
+    <p class="disclaimer">数据仅供参考，不构成投资建议。指标为代理估算，可能存在计算口径与数据源误差；据此操作，风险自担。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>by Ember</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="https://github.com/k-9090-ember/nupl-ember" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
