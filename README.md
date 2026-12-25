@@ -1,6 +1,6 @@
 # 长期未实现盈亏 · 中国A股
 
-公开静态网站：https://nupl-ember.pages.dev/
+公开静态网站：https://nupl.us.ci/（备用地址：https://nupl-ember.pages.dev/）
 
 展示上证指数、创业板指、科创50 的长期未实现盈亏代理指标历史走势。
 纯静态页面（HTML/CSS/原生 JS + Canvas），无外部 CDN、字体或跟踪脚本。
@@ -48,7 +48,7 @@ python3 -m http.server 8000
    同时写入 `meta.generatedAt` 与 `meta.latestDate`，并打印每只指数的点数与最新值供核对。
 3. 若 `data/a-share.json` 有变化，提交并推送；Cloudflare Pages 检测到新提交后自动重新发布。
    数据无变化（休市等）时不要提交空更新。
-4. 发布后打开 https://nupl-ember.pages.dev/ 核对页面顶部最新数据日期与三张卡片数值，
+4. 发布后打开 https://nupl.us.ci/ 核对页面顶部最新数据日期与三张卡片数值，
    与上游最新值一致才算同步完成。
 
 ## 部署
